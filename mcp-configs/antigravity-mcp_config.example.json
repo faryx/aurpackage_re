@@ -2,11 +2,19 @@
   "mcpServers": {
     "ddc": {
       "command": "/usr/bin/ddc",
-      "args": ["mcp", "stdio"]
+      "args": [
+        "mcp",
+        "stdio"
+      ]
     },
     "dexdec": {
       "command": "/usr/bin/dexdec-mcp",
-      "args": []
+      "args": [
+        "--allow-root",
+        "/home/<USER>",
+        "--allow-root",
+        "/tmp"
+      ]
     },
     "jnisleuth": {
       "command": "/usr/bin/jnisleuth-mcp",
@@ -17,22 +25,31 @@
     },
     "rdx": {
       "command": "/usr/bin/rdx",
-      "args": ["mcp"]
+      "args": [
+        "mcp"
+      ]
     },
     "runidbg": {
       "command": "/usr/bin/runidbg-cli",
-      "args": ["mcp"]
+      "args": [
+        "mcp"
+      ]
     },
     "rust_asc": {
       "command": "/usr/bin/rust_ASC",
-      "args": ["mcp"]
+      "args": [
+        "mcp"
+      ]
     },
     "zword": {
       "command": "/usr/bin/zword-mcp",
       "args": [
-        "--store", "/home/<USER>/zword/store",
-        "--import-root", "/home/<USER>/zword/samples",
-        "--tools", "compact"
+        "--store",
+        "/home/<USER>/zword/store",
+        "--import-root",
+        "/home/<USER>/zword/samples",
+        "--tools",
+        "compact"
       ]
     }
   }

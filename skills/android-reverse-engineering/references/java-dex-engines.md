@@ -42,7 +42,7 @@ ddc callers app.apk sendSignedRequest
 
 ### Session Lifecycle (Follow Strictly)
 1. Check `rdx.list_instances` first and reuse an already-loaded matching project before opening a duplicate.
-2. Open headlessly via `rdx.open_apk` → capture `instance_id` and `project_id`, and pass both to every project tool.
+2. Open headlessly via `rdx.open_apk` passing **`path`**, **`headless: true`**, and a unique **`request_key`** (e.g., `"audit-app-1"`), then poll `rdx.get_instance_info(instance_id)` until `state == "Running"` and capture `project_id`; pass both `instance_id` and `project_id` to every project tool.
 3. Pass exact returned `class_id` (or unique short name) to class tools; if `SYMBOL_NOT_FOUND` returns `candidates`, retry with the exact suggested FQCN.
 4. When finished with a headless project you opened, call `rdx.close_project(instance_id, project_id)` to release workers and memory (GUI windows and files on disk remain untouched).
 
@@ -57,6 +57,7 @@ ddc callers app.apk sendSignedRequest
 ## `dexdec` Playbook (`/usr/bin/dexdec`, `/usr/bin/DexDec`, MCP server: `dexdec`)
 
 ### MCP Tools (`13` tools)
+- **Root requirement:** `dexdec-mcp` enforces `--allow-root <DIR>` (configured with `--allow-root $HOME --allow-root /tmp` in all agent harnesses).
 - **Live GUI sync (when user has DexDec desktop open):** call `get_ui_context` first → `open_active_project` / `decompile_active_class` without asking for paths, and use `reveal_in_ui` to highlight findings directly in the user's editor.
-- **Headless project flow:** `open_project` (capture `project_id`) → `search_symbols` → `inspect_class` (hierarchy, fields, exact DEX method descriptors without decompiling bodies) → `decompile_class` (choose **Java or Kotlin** output) / `decompile_method` (pass exact descriptor for overloads) → `find_references` (exact class/field/method refs) → `read_archive_resource` (decoded `AndroidManifest.xml`, XML layouts, AIDL, JSON, images) → `close_project`.
+- **Headless project flow:** `open_project` (returns `projectId`) → `search_symbols` → `inspect_class` (hierarchy, fields, exact DEX method descriptors without decompiling bodies) → `decompile_class` (pass `projectId`, Dalvik `descriptor` like `"Lcom/example/Foo;"`, and `language: "kotlin"` or `"java"`) / `decompile_method` (pass exact descriptor for overloads) → `find_references` (exact class/field/method refs) → `read_archive_resource` (decoded `AndroidManifest.xml`, XML layouts, AIDL, JSON, images) → `close_project`.
 - **Fault isolation:** When `jadx` or `rust_asc` throws decompilation errors on a heavily obfuscated class, query that exact class with `dexdec.decompile_class` (and compare Java vs Kotlin output).
