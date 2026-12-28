@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "ddc": { "type": "stdio", "command": "/usr/bin/ddc", "args": ["mcp", "stdio"] },
+    "dexdec": { "type": "stdio", "command": "/usr/bin/dexdec-mcp", "args": [] },
+    "jnisleuth": { "type": "stdio", "command": "/usr/bin/jnisleuth-mcp", "args": [], "env": { "GHIDRA_INSTALL_DIR": "/opt/ghidra" } },
+    "rdx": { "type": "stdio", "command": "/usr/bin/rdx", "args": ["mcp"] },
+    "runidbg": { "type": "stdio", "command": "/usr/bin/runidbg-cli", "args": ["mcp"] },
+    "rust_asc": { "type": "stdio", "command": "/usr/bin/rust_ASC", "args": ["mcp"] },
+    "zword": { "type": "stdio", "command": "/usr/bin/zword-mcp", "args": ["--store", "/home/<USER>/zword/store", "--import-root", "/home/<USER>/zword/samples", "--tools", "compact"] }
+  }
+}

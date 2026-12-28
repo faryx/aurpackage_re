@@ -1,0 +1,17 @@
+pkgname=ddc-bin
+pkgver=0.1.35
+pkgrel=1
+pkgdesc="Quality-first Rust DEX to Java decompiler with REST & MCP server"
+arch=('x86_64')
+url="https://github.com/ejfkdev/ddc"
+license=('MIT')
+depends=('glibc')
+provides=('ddc')
+conflicts=('ddc')
+options=('!strip')
+source=("ddc-v${pkgver}-x86_64-unknown-linux-gnu::https://github.com/ejfkdev/ddc/releases/download/v${pkgver}/ddc-v${pkgver}-x86_64-unknown-linux-gnu")
+sha256sums=('81b912dcf355b3fb7c44fee8bf0510710a5dc0ce982f7abf28917bdfdf6a0f37')
+
+package() {
+    install -Dm755 "$srcdir/ddc-v${pkgver}-x86_64-unknown-linux-gnu" "$pkgdir/usr/bin/ddc"
+}

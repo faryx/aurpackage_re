@@ -1,0 +1,18 @@
+pkgname=trace-ui-bin
+pkgver=0.5.8
+pkgrel=1
+pkgdesc="High-performance ARM64 execution trace visualizer (GumTrace & unidbg) with taint DAG & MCP server"
+arch=('x86_64')
+url="https://github.com/imj01y/trace-ui"
+license=('custom')
+depends=('glibc' 'gtk3' 'webkit2gtk-4.1' 'libsoup3' 'libayatana-appindicator')
+provides=('trace-ui')
+conflicts=('trace-ui')
+options=('!strip')
+source=("Trace.UI_${pkgver}_amd64.deb::https://github.com/imj01y/trace-ui/releases/download/v${pkgver}/Trace.UI_${pkgver}_amd64.deb")
+sha256sums=('92c7342ec0b80f37280440d438e098abe7d04e59e8ebd00ef15e801d8f01de6e')
+
+package() {
+    ar p "$srcdir/Trace.UI_${pkgver}_amd64.deb" data.tar.gz | tar -xz -C "$pkgdir"
+    chmod 755 "$pkgdir/usr/bin/trace-ui"
+}

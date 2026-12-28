@@ -1,0 +1,22 @@
+pkgname=rdx-bin
+pkgver=1.2.0
+pkgrel=1
+pkgdesc="Native Rust APK/XAPK/APKS/DEX decompiler with manifest/resources viewer and built-in MCP server"
+arch=('x86_64')
+url="https://github.com/Ch0pin/rdx"
+license=('Apache-2.0')
+depends=('glibc')
+provides=('rdx')
+conflicts=('rdx')
+options=('!strip')
+source=("rdx-v${pkgver}-linux-x86_64.tar.gz::https://github.com/Ch0pin/rdx/releases/download/v${pkgver}/rdx-v${pkgver}-linux-x86_64.tar.gz")
+sha256sums=('508957b473af9fe0948456fe93d8198d520f24ed6f57832abec81eb6c140f680')
+
+package() {
+    install -d "$pkgdir/opt/rdx" "$pkgdir/usr/bin"
+    cp -a "$srcdir/rdx-v${pkgver}-linux-x86_64/." "$pkgdir/opt/rdx/"
+    chmod 755 "$pkgdir/opt/rdx/rdx" "$pkgdir/opt/rdx/rdx-androguard-helper" "$pkgdir/opt/rdx/rdx-metadata-plugin" "$pkgdir/opt/rdx/rdx-radguard-helper" "$pkgdir/opt/rdx/rdx-source-stats"
+    ln -s /opt/rdx/rdx "$pkgdir/usr/bin/rdx"
+    install -Dm644 "$srcdir/rdx-v${pkgver}-linux-x86_64/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 "$srcdir/rdx-v${pkgver}-linux-x86_64/NOTICE" "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
+}

@@ -1,0 +1,21 @@
+pkgname=runidbg-bin
+pkgver=0.7.0
+pkgrel=1
+pkgdesc="High-performance Android ARM64 .so emulator, binary tracer, taint analyzer & time-travel debugger in Rust"
+arch=('x86_64')
+url="https://github.com/tiwe0/runidbg"
+license=('MIT')
+depends=('glibc')
+provides=('runidbg' 'runidbg-cli')
+conflicts=('runidbg' 'runidbg-cli')
+options=('!strip')
+source=("runidbg-linux-x86_64-v${pkgver}.tar.gz::https://github.com/tiwe0/runidbg/releases/download/v${pkgver}/runidbg-linux-x86_64-v${pkgver}.tar.gz")
+sha256sums=('6f90ae7b544f51718dc9eca1146db0d77a8376cb9cdc11c07d5da8a9db0a2c40')
+
+package() {
+    install -d "$pkgdir/opt/runidbg" "$pkgdir/usr/bin"
+    cp -a "$srcdir/runidbg-linux-x86_64-v${pkgver}/." "$pkgdir/opt/runidbg/"
+    chmod 755 "$pkgdir/opt/runidbg/runidbg-cli"
+    ln -s /opt/runidbg/runidbg-cli "$pkgdir/usr/bin/runidbg-cli"
+    install -Dm644 "$srcdir/runidbg-linux-x86_64-v${pkgver}/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

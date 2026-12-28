@@ -1,0 +1,22 @@
+pkgname=unidroid-bin
+pkgver=0.8.1
+pkgrel=1
+pkgdesc="Low-memory Android ARM64/ARM32 .so emulator in Rust on top of Unicorn"
+arch=('x86_64')
+url="https://github.com/zhoupb01/unidroid"
+license=('Apache-2.0')
+depends=('glibc')
+provides=('unidroid')
+conflicts=('unidroid')
+options=('!strip')
+source=("unidroid-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/zhoupb01/unidroid/releases/download/v${pkgver}/unidroid-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
+sha256sums=('c0674c924dd59304661a70dfde80606e8e1f1ff1f659630eb854d78cd075ce77')
+
+package() {
+    install -d "$pkgdir/opt/unidroid" "$pkgdir/usr/bin"
+    cp -a "$srcdir/unidroid-v${pkgver}-x86_64-unknown-linux-gnu/." "$pkgdir/opt/unidroid/"
+    chmod 755 "$pkgdir/opt/unidroid/unidroid"
+    ln -s /opt/unidroid/unidroid "$pkgdir/usr/bin/unidroid"
+    install -Dm644 "$srcdir/unidroid-v${pkgver}-x86_64-unknown-linux-gnu/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 "$srcdir/unidroid-v${pkgver}-x86_64-unknown-linux-gnu/NOTICE" "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
+}

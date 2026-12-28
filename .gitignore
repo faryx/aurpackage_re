@@ -1,0 +1,8 @@
+pkgbuilds/*/src/
+pkgbuilds/*/pkg/
+pkgbuilds/*/*.tar.gz
+pkgbuilds/*/*.deb
+pkgbuilds/*/*.whl
+pkgbuilds/*/*.pkg.tar.zst
+pkgbuilds/*/ddc-v*
+pkgbuilds/*/rust_ASC-*

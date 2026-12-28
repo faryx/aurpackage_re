@@ -1,0 +1,28 @@
+pkgname=jnisleuth-mcp
+pkgver=0.4.0
+pkgrel=1
+pkgdesc="Automated Android JNI RegisterNatives recovery, OLLVM BR X8 deobfuscation, and unified MCP server"
+arch=('any')
+url="https://github.com/nighthawkk/JNISleuth-MCP"
+license=('Apache-2.0')
+depends=('python')
+provides=('jnisleuth')
+conflicts=('jnisleuth')
+options=('!strip')
+noextract=("jnisleuth_mcp-${pkgver}-py3-none-any.whl")
+source=("jnisleuth_mcp-${pkgver}-py3-none-any.whl::https://github.com/nighthawkk/JNISleuth-MCP/releases/download/v${pkgver}/jnisleuth_mcp-${pkgver}-py3-none-any.whl")
+sha256sums=('c7b17aace33c995a862964ce5d2fc59a328df23bee55058366b1db207a4a5f97')
+
+package() {
+    install -d "$pkgdir/opt/jnisleuth-mcp/site-packages" "$pkgdir/usr/bin"
+    python3 -m zipfile -e "$srcdir/jnisleuth_mcp-${pkgver}-py3-none-any.whl" "$pkgdir/opt/jnisleuth-mcp/site-packages"
+    cat << 'WRAP' > "$pkgdir/usr/bin/jnisleuth"
+#!/bin/sh
+PYTHONPATH="/opt/jnisleuth-mcp/site-packages${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m jnisleuth.cli "$@"
+WRAP
+    cat << 'WRAP' > "$pkgdir/usr/bin/jnisleuth-mcp"
+#!/bin/sh
+PYTHONPATH="/opt/jnisleuth-mcp/site-packages${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m jnisleuth.mcp_server "$@"
+WRAP
+    chmod 755 "$pkgdir/usr/bin/jnisleuth" "$pkgdir/usr/bin/jnisleuth-mcp"
+}

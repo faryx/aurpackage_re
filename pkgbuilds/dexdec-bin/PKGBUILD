@@ -1,0 +1,28 @@
+pkgname=dexdec-bin
+pkgver=1.0.2
+pkgrel=1
+pkgdesc="Fast Rust Android APK/DEX decompiler (Java & Kotlin output, GUI, CLI & MCP)"
+arch=('x86_64')
+url="https://github.com/asLody/dexdec"
+license=('Apache-2.0')
+depends=('glibc' 'gtk3' 'webkit2gtk-4.1' 'libsoup3' 'libayatana-appindicator')
+provides=('dexdec' 'dexdec-mcp')
+conflicts=('dexdec' 'dexdec-mcp')
+options=('!strip')
+source=(
+    "DexDec_${pkgver}_amd64.deb::https://github.com/asLody/dexdec/releases/download/v${pkgver}/DexDec_${pkgver}_amd64.deb"
+    "DexDec-${pkgver}-cli-linux-x86_64.tar.gz::https://github.com/asLody/dexdec/releases/download/v${pkgver}/DexDec-${pkgver}-cli-linux-x86_64.tar.gz"
+)
+sha256sums=(
+    '0f7a6c5da8232281c3dde89203d9def4b5f9a8d682a320c86657f4b1280580bd'
+    '112d52b93920fc1b2c32070ef934b7731b9138a154710fe9b1b4e2fb6f2ca2a6'
+)
+
+package() {
+    ar p "$srcdir/DexDec_${pkgver}_amd64.deb" data.tar.gz | tar -xz -C "$pkgdir"
+    install -Dm755 "$srcdir/DexDec-${pkgver}-cli-linux-x86_64/dexdec" "$pkgdir/usr/bin/dexdec"
+    install -Dm755 "$srcdir/DexDec-${pkgver}-cli-linux-x86_64/dexdec-mcp" "$pkgdir/usr/bin/dexdec-mcp"
+    install -Dm644 "$srcdir/DexDec-${pkgver}-cli-linux-x86_64/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 "$srcdir/DexDec-${pkgver}-cli-linux-x86_64/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+    chmod 755 "$pkgdir/usr/bin/DexDec"
+}

@@ -1,0 +1,17 @@
+pkgname=rust-asc-bin
+pkgver=0.1.2.post1
+pkgrel=1
+pkgdesc="Stateless Android APK and DEX decompiler with millisecond cross-reference search (Rust rewrite of MG1937/ASC)"
+arch=('x86_64')
+url="https://github.com/MG1937/rust_ASC"
+license=('Apache-2.0')
+depends=('glibc')
+provides=('rust_ASC' 'rust-asc')
+conflicts=('rust_ASC' 'rust-asc')
+options=('!strip')
+source=("rust_ASC-${pkgver}-linux-x86_64::https://github.com/MG1937/rust_ASC/releases/download/v0.1.2-post1/rust_ASC-linux-x86_64")
+sha256sums=('5104c02232538b90b483826c1eaf3dc965886e3eac214abcee117e3f3f8e77cb')
+
+package() {
+    install -Dm755 "$srcdir/rust_ASC-${pkgver}-linux-x86_64" "$pkgdir/usr/bin/rust_ASC"
+}
