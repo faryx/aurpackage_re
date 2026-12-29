@@ -1,17 +1,19 @@
 pkgname=zword-bin
-pkgver=0.2.6
+pkgver=0.2.7
 pkgrel=1
 pkgdesc="Reverse engineering engine for AI agents"
 arch=('x86_64')
+url="https://github.com/sai2fast/zword"
 license=('Apache-2.0')
 depends=('glibc')
 provides=('zword')
 conflicts=('zword')
-source=('https://github.com/sai2fast/zword/releases/download/v0.2.6/zword-v0.2.6-x86_64-unknown-linux-gnu.tar.gz')
-sha256sums=('4191ebc6cee2c2a2ac8c2f4d3767d8c11aab565e17c660b9229c763c77bc406f')
+options=('!strip')
+source=("https://github.com/sai2fast/zword/releases/download/v${pkgver}/zword-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
+sha256sums=('7b5769fae4e0d02e9e9243eb63dc7c695232bccfc2924b2674ae81abd69e91a6')
 
 package() {
-    install -Dm755 "$srcdir/zword-v0.2.6-x86_64-unknown-linux-gnu/zword" "$pkgdir/usr/bin/zword"
-    install -Dm755 "$srcdir/zword-v0.2.6-x86_64-unknown-linux-gnu/zword-mcp" "$pkgdir/usr/bin/zword-mcp"
-    install -Dm644 "$srcdir/zword-v0.2.6-x86_64-unknown-linux-gnu/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm755 "$srcdir/zword-v${pkgver}-x86_64-unknown-linux-gnu/zword" "$pkgdir/usr/bin/zword"
+    install -Dm755 "$srcdir/zword-v${pkgver}-x86_64-unknown-linux-gnu/zword-mcp" "$pkgdir/usr/bin/zword-mcp"
+    install -Dm644 "$srcdir/zword-v${pkgver}-x86_64-unknown-linux-gnu/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
